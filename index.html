@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suvarna Dangeti - Portfolio</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* =========================================
+           CSS STYLES
+           ========================================= */
+        :root {
+            --primary-color: #00A8E8; /* Bright, vibrant Sky Blue */
+            --text-dark: #2C3E50;
+            --text-muted: #596A7A;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Enables smooth scrolling across the whole page */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px; /* Prevents the navbar from hiding the section titles */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: #F8FBFD; /* Very light background for the whole page */
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin-top: 80px; /* Space for the fixed navbar */
+        }
+
+        /* --- NAVIGATION BAR --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px); /* Gives a modern frosted glass effect */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: center;
+            padding: 15px 20px;
+            gap: 15px;
+            z-index: 1000;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 8px 18px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar a:hover {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 168, 232, 0.3);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #ffffff, #E0F7FA); /* Very light, bright gradient */
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .hero-section h1 {
+            color: var(--primary-color);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        .contact-info a {
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        .contact-info i {
+            color: var(--primary-color);
+            margin-right: 5px;
+        }
+
+        .summary {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin: 0 auto 30px auto;
+            max-width: 800px;
+        }
+
+        /* --- BUTTONS --- */
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 4px 10px rgba(0, 168, 232, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: #008DCE;
+            border-color: #008DCE;
+            transform: translateY(-2px);
+        }
+
+        /* --- CONTENT SECTIONS --- */
+        section {
+            padding: 35px 30px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            transition: all 0.4s ease;
+            border: 2px solid transparent; /* Ready for the highlight border */
+        }
+
+        /* The "Highlight Section" effect when clicked from the navbar */
+        section:target {
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 0 25px rgba(0, 168, 232, 0.2);
+            transform: scale(1.02); /* Pops out slightly */
+        }
+
+        /* Light, Bright Background Colors for different sections */
+        .bg-mint { background-color: #F0FFF4; } /* Very light green */
+        .bg-blue { background-color: #F0F8FF; } /* Very light blue */
+        .bg-pink { background-color: #FFF0F5; } /* Very light pink */
+        .bg-yellow { background-color: #FFFAF0; } /* Very light yellow */
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .item-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .item-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .item-date {
+            font-size: 0.95rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .item-subtitle {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+            color: var(--text-muted);
+        }
+
+        .item-card ul {
+            margin-left: 20px;
+            color: var(--text-muted);
+        }
+
+        /* Grid for Skills & Certificates */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-box {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            text-align: center;
+        }
+
+        .skill-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .list-unstyled {
+            list-style: none;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .list-unstyled li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+        }
+
+        .list-unstyled li::before {
+            content: "•";
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 600px) {
+            .navbar a { padding: 5px 10px; font-size: 0.85rem; }
+            body { margin-top: 100px; }
+            html { scroll-padding-top: 110px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#internships">Internship</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+    </nav>
+
+    <div class="container">
+        
+        <header id="about" class="hero-section">
+            <h1>Suvarna Venkata Durga Srivalli Dangeti</h1>
+            <div class="subtitle">Information Technology Student | Web Developer | Tech Enthusiast</div>
+            
+            <div class="contact-info">
+                <span><i class="fa-solid fa-location-dot"></i> Ravulpalem, Andhra Pradesh</span>
+                <span><i class="fa-solid fa-phone"></i> +91 9392566715</span>
+                <a href="mailto:dangetisuvarna17@gmail.com"><i class="fa-solid fa-envelope"></i> dangetisuvarna17@gmail.com</a>
+            </div>
+            
+            <p class="summary">
+                Resilient student from Information Technology with a proven ability to overcome challenges and achieve goals through consistent effort and determination. Skilled in programming and web development, and passionate about leveraging technology to create innovative solutions that have real-world impact. Dedicated to continuous learning and professional growth in the tech industry.
+            </p>
+            
+            <div class="button-group">
+                <a href="#" class="btn btn-primary"><i class="fa-solid fa-download"></i> Download Resume</a>
+                <a href="https://www.linkedin.com/in/dangeti-suvarna-77963b2b8?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="btn btn-primary" style="background: transparent; color: var(--primary-color);"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                <a href="https://github.com/DangetiSuvarna7" target="_blank" class="btn btn-primary" style="background: transparent; color: var(--primary-color);"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+        </header>
+
+        <section id="education" class="bg-mint">
+            <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Education</h2>
+            
+            <div class="item-card">
+                <div class="item-header">
+                    <div class="item-title">B.Tech in Information Technology</div>
+                    <div class="item-date">2023 - 2027</div>
+                </div>
+                <div class="item-subtitle">Aditya Engineering College | Surampalem, India</div>
+                <p style="color: var(--text-muted);"><strong>CGPA:</strong> 9.08 / 10.0</p>
+            </div>
+
+            <div class="item-card">
+                <div class="item-header">
+                    <div class="item-title">Board of Intermediate Education (MPC)</div>
+                    <div class="item-date">2021 - 2023</div>
+                </div>
+                <div class="item-subtitle">Eswar Vidyalaya Junior College for Women | Chemudulanka</div>
+                <p style="color: var(--text-muted);"><strong>Percentage:</strong> 93.2%</p>
+            </div>
+        </section>
+
+        <section id="skills" class="bg-blue">
+            <h2 class="section-title"><i class="fa-solid fa-code"></i> Technical Skills</h2>
+            <div class="grid-container">
+                <div class="skill-box">
+                    <h4><i class="fa-brands fa-java"></i> Programming</h4>
+                    <p style="color: var(--text-muted);">Core Java (OOP Concepts)</p>
+                </div>
+                <div class="skill-box">
+                    <h4><i class="fa-solid fa-laptop-code"></i> Web Development</h4>
+                    <p style="color: var(--text-muted);">HTML, CSS, JavaScript (basic)</p>
+                </div>
+                <div class="skill-box">
+                    <h4><i class="fa-solid fa-database"></i> Databases</h4>
+                    <p style="color: var(--text-muted);">MySQL</p>
+                </div>
+                <div class="skill-box">
+                    <h4><i class="fa-brands fa-aws"></i> Cloud</h4>
+                    <p style="color: var(--text-muted);">AWS Basics</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="internships" class="bg-pink">
+            <h2 class="section-title"><i class="fa-solid fa-briefcase"></i> Internships</h2>
+            <div class="item-card">
+                <div class="item-header">
+                    <div class="item-title">TALENT TREK E-LEARNING</div>
+                    <div class="item-date">8 Weeks</div>
+                </div>
+                <div class="item-subtitle">Technology: Web Development</div>
+                <ul>
+                    <li>Built responsive personal portfolio websites using HTML, CSS, JavaScript.</li>
+                    <li>Gained skills in frontend development and layout structuring.</li>
+                    <li>Enthusiastic about continuous learning in web development.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="projects" class="bg-yellow">
+            <h2 class="section-title"><i class="fa-solid fa-rocket"></i> Projects</h2>
+            <div class="item-card">
+                <div class="item-header">
+                    <div class="item-title">Second-hand Vehicle E-commerce Website</div>
+                    <div class="item-date">Web Application</div>
+                </div>
+                <div class="item-subtitle">Tech Stack: HTML, CSS, JavaScript</div>
+                <p style="color: var(--text-muted); margin-bottom: 10px;">
+                    Initially developed a second-hand vehicle e-commerce website using basic HTML, CSS, and JavaScript. 
+                </p>
+                <ul>
+                    <li>Implemented responsive design and interactive features such as vehicle filtering.</li>
+                    <li>Managed dynamic content handling using JavaScript.</li>
+                    <li>Provided a simple and user-friendly interface for buying and selling used vehicles.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="certificates" class="bg-mint">
+            <h2 class="section-title"><i class="fa-solid fa-certificate"></i> Workshops & Certifications</h2>
+            
+            <div class="grid-container">
+                <div class="item-card" style="border-left-color: #2ECC71;">
+                    <h3 style="margin-bottom: 15px; color: var(--text-dark);">Workshops</h3>
+                    <ul style="margin-left: 0;">
+                        <li>APSSDC - Game Design using Builtbox</li>
+                        <li>APSSDC - GenAI Mobile Apps (Node.js & Ionic)</li>
+                        <li>Brain O Vision - Java Full Stack with React JS</li>
+                        <li>APSSDC - Amaravathi Quantum Valley</li>
+                    </ul>
+                </div>
+
+                <div class="item-card" style="border-left-color: #F39C12;">
+                    <h3 style="margin-bottom: 15px; color: var(--text-dark);">Certifications</h3>
+                    <ul style="margin-left: 0;">
+                        <li><strong>NPTEL:</strong> Java, IOT 4.0, Cyber Security</li>
+                        <li><strong>Infosys SpringBoard:</strong> DBMS, Operating Systems, Full Stack Dev, Computer Networks</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
